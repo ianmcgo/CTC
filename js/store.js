@@ -1,7 +1,7 @@
 // What the player has made, kept in this browser. Everything can be saved to a backup file and loaded again.
 const KEY = 'ctc-made';
 
-const empty = () => ({ version: 1, people: {}, teams: {}, ships: {}, subsectors: {}, worlds: {}, animals: {}, log: [], here: '', draft: null });
+const empty = () => ({ version: 1, people: {}, teams: {}, ships: {}, subsectors: {}, worlds: {}, animals: {}, log: [], here: '', draft: null, game: null });
 
 export function read() {
   try {
@@ -79,6 +79,7 @@ export function restore(json) {
       Object.assign(data[shelf], saved[shelf]);
       count += Object.keys(saved[shelf] ?? {}).length;
     }
+    data.game ??= saved.game ?? null; // a game in progress here is kept
     return count;
   });
 }

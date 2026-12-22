@@ -1,5 +1,5 @@
 // Keeps the whole site on the device. VERSION and FILES are written by scripts/stamp.mjs.
-const VERSION = '7bd2dea48921';
+const VERSION = '2e978807642e';
 const FILES = [
   'css/app.css',
   'fonts/alegreya-sans-latin-400-italic.woff2',
@@ -14,6 +14,7 @@ const FILES = [
   'js/app.js',
   'js/art.js',
   'js/career.js',
+  'js/combat.js',
   'js/data/book1-charts.js',
   'js/data/book1-rules.js',
   'js/data/book2-charts.js',
@@ -21,9 +22,11 @@ const FILES = [
   'js/data/book3-charts.js',
   'js/data/book3-rules.js',
   'js/data/chart.js',
+  'js/data/scenes.js',
   'js/dice.js',
   'js/encounters.js',
   'js/figures.js',
+  'js/gm.js',
   'js/library.js',
   'js/markup.js',
   'js/people.js',
@@ -31,6 +34,7 @@ const FILES = [
   'js/recruit.js',
   'js/ships.js',
   'js/shipyard.js',
+  'js/solo.js',
   'js/store.js',
   'js/ui.js',
   'js/worldgen.js',

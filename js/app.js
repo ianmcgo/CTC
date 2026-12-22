@@ -5,6 +5,7 @@ import { peoplePage, personPage, teamPage, createPage } from './people.js';
 import { shipsPage, standardPage, shipPage, designPage } from './ships.js';
 import { worldsPage, subsectorPage, worldPage, animalsPage } from './worlds.js';
 import { playPage } from './play.js';
+import { soloPage } from './solo.js';
 import { backup, restore } from './store.js';
 import { fillArt, loadPack, countPictures, removePictures } from './art.js';
 
@@ -181,11 +182,11 @@ const notFound = () => ({
 const routes = { '': home, rules: chapterPage, charts: chartsPage, chart: chartPage, search: searchPage, settings: settingsPage,
   people: peoplePage, person: personPage, team: teamPage, create: createPage,
   ships: shipsPage, standard: standardPage, ship: shipPage, design: designPage,
-  worlds: worldsPage, subsector: subsectorPage, world: worldPage, play: playPage, animals: animalsPage };
+  worlds: worldsPage, subsector: subsectorPage, world: worldPage, play: playPage, solo: soloPage, animals: animalsPage };
 const tabOf = { '': 'rules', rules: 'rules', charts: 'charts', chart: 'charts', search: 'search', settings: 'settings',
   people: 'people', person: 'people', team: 'people', create: 'people',
   ships: 'ships', standard: 'ships', ship: 'ships', design: 'ships',
-  worlds: 'worlds', subsector: 'worlds', world: 'worlds', play: 'play', animals: 'play' };
+  worlds: 'worlds', subsector: 'worlds', world: 'worlds', play: 'play', solo: 'play', animals: 'play' };
 
 function applyTheme() {
   const theme = localStorage.getItem('theme');

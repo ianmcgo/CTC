@@ -101,7 +101,7 @@ export function makeAnimal(dice, kind, terrain, { size = 8, atmosphere = 6 } = {
   const [, , typeDm, sizeDm] = rowOf('animal-terrain', terrain);
   const cell = rowOf('animal-types', clamp(dice.two() + signed(typeDm), 0, 13))[getChart('animal-types').cols.indexOf(kind)];
   const [, type, number] = /^(.+?)(?: \((\d+D)\))?$/.exec(cell);
-  const animal = { kind, type, count: number ? throwText(number, dice) : 1 };
+  const animal = { kind, terrain, type, count: number ? throwText(number, dice) : 1 };
 
   const attributeDm = (size >= 9 ? -1 : size <= 3 ? 2 : size <= 5 ? 1 : 0) + (atmosphere >= 8 ? 2 : atmosphere <= 5 ? -1 : 0);
   const column = getChart('animal-attributes').cols.indexOf(attributeColumn(terrain));

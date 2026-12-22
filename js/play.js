@@ -3,6 +3,7 @@ import { escape } from './markup.js';
 import { makeDice } from './dice.js';
 import * as meet from './encounters.js';
 import { profile } from './worldgen.js';
+import { money, worldOf } from './gm.js';
 import { findWorld, lawText, makeTable, tableLine, tableMaker } from './worlds.js';
 import { STANDARD_SHIPS } from './shipyard.js';
 import * as store from './store.js';
@@ -59,6 +60,9 @@ export function playPage() {
   return {
     title: 'Play',
     html: `<h1 class="rule">Play</h1>
+      <section class="solo"><h2>Solo game</h2><p>${data.game ? `Day ${data.game.day} at ${escape(worldOf(data.game, data.game.sector).name)}, with ${money(data.game.cash)}.` : 'The app is your referee. It finds the patrons, runs the fights and keeps the books, with no connection needed.'}</p>
+        <p class="buttons"><a class="button" href="#/solo">${data.game ? 'Go on playing' : 'Start a solo game'}</a></p></section>
+      <h2 class="part">Throw an encounter</h2>
       <div class="settings">${select('here', 'Where you are', [['', 'Any world'], ...places], world ? data.here : '')}
         ${select('dm', 'Reaction DM', [-3, -2, -1, 0, 1, 2, 3, 4].map(n => [n, n > 0 ? `+${n}` : String(n).replace('-', '−')]), 0)}</div>
       <p class="hint">${world ? `<a href="#/world/${data.here}">${escape(world.name)}</a> ${profile(world)}. Its starport, bases, law and population count in the throws.` : `Without a world, ships use a class C starport and the law level is 5. ${places.length ? '' : '<a href="#/worlds">Make a map</a>'}`}</p>

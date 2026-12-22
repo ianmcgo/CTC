@@ -14,8 +14,9 @@ A web app for playing Classic Traveller on a phone or a computer. It works offli
 - Subsector maps and worlds, with bases, travel zones, routes and full world sheets
 - Ship design by the book’s rules, with the seven standard ships and their running costs
 - Encounters: people, patrons, rumors, reactions, ships, law officers, and animal tables for every terrain
+- Solo play with an offline referee: jobs, travel, trade runs, scenes, and combat by the book
 
-Everything made is saved in the browser, and can be backed up to a file. Solo play comes next.
+Everything made is saved in the browser, and can be backed up to a file.
 
 ## Pictures
 
