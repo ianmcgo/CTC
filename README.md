@@ -2,7 +2,7 @@
 
 A web app for playing Classic Traveller on a phone or a computer. It works offline after the first visit.
 
-**Open it:** https://ianmcgo.github.io/ctc/
+**Open it:** https://ianmcgo.github.io/CTC/
 
 ## What is here
 
