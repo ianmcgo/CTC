@@ -1,5 +1,5 @@
 // Keeps the whole site on the device. VERSION and FILES are written by scripts/stamp.mjs.
-const VERSION = 'd5d862dc8a33';
+const VERSION = '7da146f3b431';
 const FILES = [
   'css/app.css',
   'fonts/alegreya-sans-latin-400-italic.woff2',
@@ -13,6 +13,7 @@ const FILES = [
   'index.html',
   'js/app.js',
   'js/art.js',
+  'js/career.js',
   'js/data/book1-charts.js',
   'js/data/book1-rules.js',
   'js/data/book2-charts.js',
@@ -20,9 +21,13 @@ const FILES = [
   'js/data/book3-charts.js',
   'js/data/book3-rules.js',
   'js/data/chart.js',
+  'js/dice.js',
   'js/figures.js',
   'js/library.js',
   'js/markup.js',
+  'js/people.js',
+  'js/recruit.js',
+  'js/store.js',
   'manifest.webmanifest',
 ];
 const CACHE = `ctc-${VERSION}`;

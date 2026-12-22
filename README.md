@@ -10,8 +10,9 @@ A web app for playing Classic Traveller on a phone or a computer. It works offli
 - All 97 charts as real tables, with the published errata applied
 - The diagrams and Travellers’ Aid Society forms, redrawn
 - Search over all of it
+- Character creation throw by throw, quick characters and whole teams, saved in the browser
 
-Characters, teams, ships, maps, encounters and solo play come next.
+Ships, maps, encounters and solo play come next.
 
 ## Pictures
 
@@ -27,6 +28,10 @@ There is no build step and nothing to install. The page needs a web server, for 
 | `js/library.js` | Lookups and search |
 | `js/markup.js` | Turns rules and charts into HTML |
 | `js/figures.js` | Diagrams and forms |
+| `js/career.js` | Character creation rules |
+| `js/recruit.js` | Quick characters and teams |
+| `js/people.js` | The People pages |
+| `js/store.js` | Saving and backups |
 | `js/app.js` | Pages and navigation |
 | `sw.js` | Offline copy |
 

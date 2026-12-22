@@ -1,6 +1,8 @@
 // Page frame and router. Every page has an address after the #, so links and the back button work.
 import { books, chapters, charts, chaptersOf, getChapter, getChart, sectionShowing, search } from './library.js';
 import { render, chartTable, escape } from './markup.js';
+import { peoplePage, personPage, teamPage, createPage } from './people.js';
+import { backup, restore } from './store.js';
 import { fillArt, loadPack, countPictures, removePictures } from './art.js';
 
 const main = document.querySelector('main');
@@ -112,6 +114,10 @@ function settingsPage() {
         <p id="picture-state"></p>
         <p class="buttons"><label class="button">Load picture file<input id="pack" type="file" class="visually-hidden"></label>
           <button type="button" id="remove" class="plain" hidden>Remove pictures</button></p></section>
+      <section><h2>Backup</h2>
+        <p id="backup-state">Your characters and teams are kept in this browser only. Save a backup now and then, or to move them to another device.</p>
+        <p class="buttons"><button type="button" class="button" id="backup">Save a backup</button>
+          <label class="button plain">Load a backup<input id="restore" type="file" class="visually-hidden"></label></p></section>
       <section><h2>Use it offline</h2>
         <p>After the first visit the whole library works without a connection. Add this page to your home screen to open it like an app.</p></section>
       <section><h2>About</h2>
@@ -139,6 +145,25 @@ function settingsPage() {
         }
         e.target.value = '';
       });
+      const backupState = main.querySelector('#backup-state');
+      main.querySelector('#backup').addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(new Blob([backup()], { type: 'application/json' }));
+        link.download = `traveller-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+      });
+      main.querySelector('#restore').addEventListener('change', async e => {
+        const [file] = e.target.files;
+        if (!file) return;
+        try {
+          const count = restore(await file.text());
+          backupState.textContent = `${count} ${count === 1 ? 'character' : 'characters'} loaded.`;
+        } catch (error) {
+          backupState.textContent = error.message;
+        }
+        e.target.value = '';
+      });
       remove.addEventListener('click', async () => { await removePictures(); show(); });
       show();
     },
@@ -150,8 +175,10 @@ const notFound = () => ({
   html: `<h1 class="rule">Misjump</h1><p>There is no page here. The link may be old.</p><p><a href="#/">Back to the rules</a></p>`,
 });
 
-const routes = { '': home, rules: chapterPage, charts: chartsPage, chart: chartPage, search: searchPage, settings: settingsPage };
-const tabOf = { '': 'rules', rules: 'rules', charts: 'charts', chart: 'charts', search: 'search', settings: 'settings' };
+const routes = { '': home, rules: chapterPage, charts: chartsPage, chart: chartPage, search: searchPage, settings: settingsPage,
+  people: peoplePage, person: personPage, team: teamPage, create: createPage };
+const tabOf = { '': 'rules', rules: 'rules', charts: 'charts', chart: 'charts', search: 'search', settings: 'settings',
+  people: 'people', person: 'people', team: 'people', create: 'people' };
 
 function applyTheme() {
   const theme = localStorage.getItem('theme');
@@ -162,6 +189,7 @@ function applyTheme() {
 const scrolls = new Map(); // where the reader was on each page, for the back button
 let current = null;
 let goingBack = false;
+let actions = {}; // what the buttons on this page do, by their data-do name
 
 /** Marks charts that are wider than the screen, and whether more columns are out of sight to the right. */
 function markWideCharts() {
@@ -182,6 +210,7 @@ function show() {
   });
   const page = routes[name]?.(...args) ?? notFound();
   main.innerHTML = page.html;
+  actions = page.actions ?? {};
   document.title = `${page.title} | Classic Traveller`;
   for (const link of document.querySelectorAll('.tabs a')) {
     if (link.dataset.tab === tabOf[name]) link.setAttribute('aria-current', 'page');
@@ -196,7 +225,7 @@ function show() {
   if (current !== null && !page.ready) (section || main).focus({ preventScroll: true });
   current = hash;
   goingBack = false;
-  page.ready?.();
+  page.ready?.(main);
 }
 
 main.addEventListener('submit', event => {
@@ -211,6 +240,10 @@ history.scrollRestoration = 'manual';
 addEventListener('scroll', () => { if (current !== null && location.hash === current) scrolls.set(current, scrollY); }, { passive: true });
 addEventListener('popstate', () => { goingBack = !clicked; clicked = false; });
 let clicked = false;
+main.addEventListener('click', event => {
+  const target = event.target.closest('[data-do]');
+  if (target) actions[target.dataset.do]?.(target);
+});
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#/"]');
   if (!link) return;
