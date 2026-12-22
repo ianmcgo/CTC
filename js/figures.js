@@ -28,7 +28,7 @@ const arrowHead = `<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5
 const line = (x1, y1, x2, y2, attrs = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${attrs}/>`;
 const arrow = (x1, y1, x2, y2) => line(x1, y1, x2, y2, 'stroke-width="2" marker-end="url(#arrow)"');
 
-function star(cx, cy, r) {
+export function star(cx, cy, r) {
   const points = Array.from({ length: 10 }, (_, i) => {
     const a = -Math.PI / 2 + i * Math.PI / 5;
     const d = i % 2 ? r * 0.42 : r;
@@ -36,7 +36,7 @@ function star(cx, cy, r) {
   });
   return `<polygon class="solid" points="${points.join(' ')}"/>`;
 }
-const triangle = (cx, cy, r) => `<polygon class="solid" points="${cx},${cy - r} ${cx + r},${cy + r * 0.8} ${cx - r},${cy + r * 0.8}"/>`;
+export const triangle = (cx, cy, r) => `<polygon class="solid" points="${cx},${cy - r} ${cx + r},${cy + r * 0.8} ${cx - r},${cy + r * 0.8}"/>`;
 
 const formula = parts => `<p class="formula">${parts.map(p => `<span>${p}</span>`).join('')}</p>`;
 const root = inside => `<span class="root">√<span>${inside}</span></span>`;

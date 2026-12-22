@@ -1,7 +1,7 @@
 // What the player has made, kept in this browser. Everything can be saved to a backup file and loaded again.
 const KEY = 'ctc-made';
 
-const empty = () => ({ version: 1, people: {}, teams: {}, draft: null });
+const empty = () => ({ version: 1, people: {}, teams: {}, ships: {}, subsectors: {}, worlds: {}, animals: {}, log: [], here: '', draft: null });
 
 export function read() {
   try {
@@ -43,6 +43,15 @@ export function saveTeam(team) {
   });
 }
 
+/** Adds one thing to a shelf such as `ships` or `worlds`, and returns its id. */
+export const add = (shelf, item) => change(data => {
+  const id = newId();
+  data[shelf][id] = { ...item, id, made: Date.now() };
+  return id;
+});
+
+export const remove = (shelf, id) => change(data => { delete data[shelf][id]; });
+
 export const deletePerson = id => change(data => {
   delete data.people[id];
   for (const team of Object.values(data.teams)) team.members = team.members.filter(m => m.id !== id);
@@ -55,16 +64,21 @@ export const deleteTeam = id => change(data => {
 
 export const backup = () => JSON.stringify({ format: 'ctc-backup', ...read() });
 
-/** Adds everything in a backup file to what is here. Returns how many people came in. */
+const SHELVES = ['people', 'teams', 'ships', 'subsectors', 'worlds', 'animals'];
+
+/** Adds everything in a backup file to what is here. Returns how many things came in. */
 export function restore(json) {
   let saved;
   try {
     saved = JSON.parse(json);
   } catch { /* reported below */ }
   if (saved?.format !== 'ctc-backup' || typeof saved.people !== 'object') throw new Error('That is not a backup from this app.');
-  change(data => {
-    Object.assign(data.people, saved.people);
-    Object.assign(data.teams, saved.teams);
+  return change(data => {
+    let count = 0;
+    for (const shelf of SHELVES) {
+      Object.assign(data[shelf], saved[shelf]);
+      count += Object.keys(saved[shelf] ?? {}).length;
+    }
+    return count;
   });
-  return Object.keys(saved.people).length;
 }

@@ -5,10 +5,9 @@ import { makeDice } from './dice.js';
 import * as career from './career.js';
 import { finish, makeCharacter, makeName, makeTeam, TEAMS } from './recruit.js';
 import * as store from './store.js';
+import { button, confirmThen, copy, go, nameField, newestFirst, notesField, watchName } from './ui.js';
 
 const dice = makeDice();
-const button = (action, label, kind = '') => `<button type="button" class="${kind || 'button'}" data-do="${action}">${label}</button>`;
-const byDate = items => Object.values(items).sort((a, b) => b.made - a.made);
 
 const personLine = (c, post) => `<a href="#/person/${c.id}"><strong>${escape(c.name)}</strong>
   <span class="where">${post ? escape(post) : career.upp(c)}</span>
@@ -16,7 +15,7 @@ const personLine = (c, post) => `<a href="#/person/${c.id}"><strong>${escape(c.n
 
 export function peoplePage() {
   const { people, teams, draft } = store.read();
-  const loners = byDate(people).filter(c => !teams[c.team]);
+  const loners = newestFirst(people).filter(c => !teams[c.team]);
   const nobody = !loners.length && !Object.keys(teams).length;
   return {
     title: 'People',
@@ -24,7 +23,7 @@ export function peoplePage() {
       <p class="buttons top"><a class="button" href="#/create">${draft ? 'Go on with your character' : 'Create a character'}</a>
         ${button('quick', 'Quick character', 'plain')}<a class="button plain" href="#/team/new">New team</a></p>
       ${nobody ? '<p class="hint">Nobody here yet. Create a character throw by throw, or let the app play a whole career for you.</p>' : ''}
-      ${byDate(teams).map(t => `<section><h2><a href="#/team/${t.id}">${escape(t.title)}</a></h2>
+      ${newestFirst(teams).map(t => `<section><h2><a href="#/team/${t.id}">${escape(t.title)}</a></h2>
         <ul class="results">${t.members.map(m => `<li>${personLine(people[m.id], m.post)}</li>`).join('')}</ul></section>`).join('')}
       ${loners.length ? `<section><h2>Characters</h2><ul class="results">${loners.map(c => `<li>${personLine(c)}</li>`).join('')}</ul></section>` : ''}`,
     actions: { quick: () => go(`person/${store.savePerson(makeCharacter())}`) },
@@ -56,18 +55,6 @@ export function teamPage(id) {
       delete: target => confirmThen(target, 'Tap again to delete everyone in it', () => { store.deleteTeam(id); go('people'); }),
     },
   };
-}
-
-const nameField = (value, label) => `<h1 class="rule"><input class="name" id="name" value="${escape(value)}" aria-label="${label}" autocomplete="off" spellcheck="false" enterkeyhint="done"></h1>`;
-
-function watchName(root, save) {
-  const input = root.querySelector('#name');
-  const old = input.value;
-  input.addEventListener('change', () => {
-    input.value = input.value.trim() || old;
-    save(input.value);
-  });
-  input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); });
 }
 
 const sections = new Map(chapters.find(c => c.id === 'skills').sections.map(s => [s.title.toLowerCase(), s.id]));
@@ -111,7 +98,7 @@ export function personPage(id) {
         <p>${career.credits(c.cash)}${pay ? `, and ${career.credits(pay)} a year in retirement pay` : ''}</p>
         ${c.items.length || c.ship ? `<ul>${c.items.map(i => `<li>${escape(i)}</li>`).join('')}${c.ship ? `<li>${escape(career.shipText(c.ship))}</li>` : ''}</ul>` : ''}
         ${passages.length ? `<p class="buttons">${passages.map(p => `<button type="button" class="plain" data-do="sell" data-item="${p}">Sell a ${p.toLowerCase()} for ${career.credits(career.PASSAGE_PRICES[p] * 0.9)}</button>`).join('')}</p>` : ''}</section>
-      <section><h2><label for="notes">Notes</label></h2><textarea id="notes" rows="4">${escape(c.notes ?? '')}</textarea></section>
+      ${notesField(c.notes)}
       <details class="contents"><summary>Every throw of the career</summary>${history(c)}</details>
       <p class="buttons end">${button('copy', 'Copy as text', 'plain')}${button('delete', 'Delete', 'plain')}</p>`,
     ready(root) {
@@ -131,28 +118,6 @@ function asText(c, post) {
   return [`${c.name}${post ? `, ${post}` : ''}`,
     `${career.careerText(c)}  ${career.upp(c)}  Age ${c.age}  ${c.terms} terms  ${career.credits(c.cash)}`,
     career.skillText(c), items, c.notes].filter(Boolean).join('\n');
-}
-
-async function copy(target, text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    target.textContent = 'Copied';
-  } catch {
-    target.textContent = 'Copying is blocked here';
-  }
-}
-
-function confirmThen(target, question, action) {
-  if (target.dataset.sure) action();
-  else {
-    target.dataset.sure = 'yes';
-    target.textContent = question;
-  }
-}
-
-function go(route) {
-  if (location.hash === `#/${route}`) dispatchEvent(new HashChangeEvent('hashchange'));
-  else location.hash = `#/${route}`;
 }
 
 /* Creation, step by step. The unfinished character is saved after every throw. */

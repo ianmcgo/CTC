@@ -10,9 +10,12 @@ A web app for playing Classic Traveller on a phone or a computer. It works offli
 - All 97 charts as real tables, with the published errata applied
 - The diagrams and Travellers’ Aid Society forms, redrawn
 - Search over all of it
-- Character creation throw by throw, quick characters and whole teams, saved in the browser
+- Character creation throw by throw, quick characters and whole teams
+- Subsector maps and worlds, with bases, travel zones, routes and full world sheets
+- Ship design by the book’s rules, with the seven standard ships and their running costs
+- Encounters: people, patrons, rumors, reactions, ships, law officers, and animal tables for every terrain
 
-Ships, maps, encounters and solo play come next.
+Everything made is saved in the browser, and can be backed up to a file. Solo play comes next.
 
 ## Pictures
 

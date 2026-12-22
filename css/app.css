@@ -203,18 +203,75 @@ main .history { list-style: none; padding: 0; }
 .card h2 { margin: var(--space-4) 0 0; } .card h2 a { color: inherit; } .card p { margin-bottom: var(--space-2); }
 .card .post { font-style: italic; color: var(--muted); } .card .items { color: var(--muted); }
 
+/* Settings, facts and lists shared by ships, worlds and play */
+.settings { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--space-3) var(--space-4); margin: var(--space-4) 0; align-items: end; }
+.setting { display: grid; gap: var(--space-1); max-width: 26rem; }
+.setting span { font-weight: 700; }
+.setting :is(select, input) { width: 100%; min-height: 48px; padding: 0 var(--space-3); font: inherit; color: var(--ink); background: var(--page); border: 2px solid var(--ink); border-radius: 0; }
+main > .setting { margin: var(--space-4) 0; }
+main .facts { max-width: 40rem; margin: var(--space-3) 0 var(--space-4); }
+.facts div { display: grid; grid-template-columns: minmax(7rem, 2fr) 3fr; gap: var(--space-3); padding: var(--space-1) 0; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--muted); } .facts dd { margin: 0; }
+.problems { max-width: 40rem; margin: var(--space-4) 0; padding: var(--space-3) var(--space-4); border: 2px solid var(--link); }
+.problems ul { margin: var(--space-2) 0 0; } .problems li { margin: 0; }
+
+/* Ships */
+#totals { position: sticky; top: calc(51px + env(safe-area-inset-top)); z-index: 1; background: var(--page); border-bottom: 2px solid var(--ink); padding: var(--space-3) 0; }
+#totals p { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); max-width: none; margin: 0; }
+#totals .wrong { color: var(--link); font-weight: 700; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+#design legend { padding: 0; margin-top: var(--space-8); font-size: var(--text-xl); font-weight: 800; }
+#design :is(select, input) { scroll-margin-top: 8rem; }
+.turret { border-top: 1px solid var(--line); padding-top: var(--space-3); }
+.parts { min-width: min(30rem, 100%); }
+
+/* Worlds */
+.upp.big { font-size: var(--text-title); line-height: 1.1; }
+.reading { width: 100%; max-width: 44rem; margin: var(--space-4) 0; }
+.map-box { margin-inline: calc(-1 * var(--space-4)); }
+.map-box figcaption { padding: 0 var(--space-4); }
+.map { display: block; width: 100%; max-width: 44rem; margin: 0 auto; }
+.map .hex { fill: var(--page); stroke: var(--line); }
+.map a:hover .hex { fill: var(--band); }
+.map a:focus-visible { outline: none; } .map a:focus-visible .hex { stroke: var(--focus); stroke-width: 4; }
+.map text { text-anchor: middle; fill: var(--ink); font-size: 10.5px; paint-order: stroke; stroke: var(--page); stroke-width: 2.5; stroke-linejoin: round; }
+.map .number { fill: var(--muted); font-size: 8px; }
+.map .port { font-size: 12px; font-weight: 700; } .map .world { font-weight: 700; }
+.map .solid, .map .wet { fill: var(--ink); } .map .dry { fill: var(--page); }
+.map .wet, .map .dry { stroke: var(--ink); stroke-width: 1.6; }
+.map .route { stroke: var(--book-3); stroke-width: 2.5; }
+.map .over { pointer-events: none; }
+.map .zone { fill: none; stroke-width: 2.5; } .map .zone.red { stroke: var(--book-1); } .map .zone.amber { stroke: var(--book-2); stroke-dasharray: 5 3; }
+main .animals { list-style: none; padding: 0; max-width: 45rem; border-top: 1px solid var(--line); }
+main .animals > li { display: grid; grid-template-columns: 2.2rem 1fr; gap: var(--space-2); padding: var(--space-3) 0; margin: 0; border-bottom: 1px solid var(--line); }
+.roll { font-size: var(--text-xl); font-weight: 800; line-height: 1.1; }
+.animals .facts div { border: 0; padding: 0; } .animals .facts { margin: 0; }
+
+/* Play */
+.throws { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); max-width: 45rem; margin: var(--space-4) 0; }
+.throws button { justify-content: center; }
+.log article { max-width: 45rem; padding: var(--space-3) 0; border-top: 1px solid var(--line); }
+.log h2 { font-size: var(--text-lg); font-weight: 800; } .log p { margin: var(--space-2) 0 0; } .log .post { margin: 0; font-style: italic; color: var(--muted); }
+.log .newest { border-top: 0; border-left: 4px solid var(--book-1); padding-left: var(--space-4); }
+
 @media (min-width: 48rem) {
   tbody .word { white-space: nowrap; } .long { min-width: 13rem; }
   table:not(.dense) :is(th, td) { padding-inline: var(--space-3); }
   body { padding-bottom: 0; }
   .cover { grid-template-columns: auto 1fr auto; }
   .tabs { position: static; display: flex; padding: 0; }
-  .tabs a { flex-direction: row; gap: var(--space-2); min-height: 56px; padding: 0 var(--space-4); font-size: 1rem; border-top: 0; border-bottom: 3px solid transparent; }
+  .tabs a { flex-direction: row; gap: var(--space-2); min-height: 56px; padding: 0 var(--space-2); font-size: 1rem; border-top: 0; border-bottom: 3px solid transparent; }
+  .cover .title { white-space: nowrap; }
+  .tabs svg { display: none; }
   .tools { padding-right: var(--space-4); }
   main { padding: var(--space-8) var(--space-8) var(--space-16); }
   h1.rule { margin-right: calc(-1 * var(--space-8)); }
+  .map-box { margin-inline: 0; }
+  #totals { top: 59px; }
 }
 @media (min-width: 60rem) {
+  .tabs a { padding: 0 var(--space-4); }
+  .tabs svg { display: block; }
   .team { grid-template-columns: 1fr 1fr; }
   .shelf { grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
   main { max-width: 68rem; }

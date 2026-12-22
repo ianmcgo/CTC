@@ -2,6 +2,9 @@
 import { books, chapters, charts, chaptersOf, getChapter, getChart, sectionShowing, search } from './library.js';
 import { render, chartTable, escape } from './markup.js';
 import { peoplePage, personPage, teamPage, createPage } from './people.js';
+import { shipsPage, standardPage, shipPage, designPage } from './ships.js';
+import { worldsPage, subsectorPage, worldPage, animalsPage } from './worlds.js';
+import { playPage } from './play.js';
 import { backup, restore } from './store.js';
 import { fillArt, loadPack, countPictures, removePictures } from './art.js';
 
@@ -115,7 +118,7 @@ function settingsPage() {
         <p class="buttons"><label class="button">Load picture file<input id="pack" type="file" class="visually-hidden"></label>
           <button type="button" id="remove" class="plain" hidden>Remove pictures</button></p></section>
       <section><h2>Backup</h2>
-        <p id="backup-state">Your characters and teams are kept in this browser only. Save a backup now and then, or to move them to another device.</p>
+        <p id="backup-state">Everything you make is kept in this browser only. Save a backup now and then, or to move them to another device.</p>
         <p class="buttons"><button type="button" class="button" id="backup">Save a backup</button>
           <label class="button plain">Load a backup<input id="restore" type="file" class="visually-hidden"></label></p></section>
       <section><h2>Use it offline</h2>
@@ -158,7 +161,7 @@ function settingsPage() {
         if (!file) return;
         try {
           const count = restore(await file.text());
-          backupState.textContent = `${count} ${count === 1 ? 'character' : 'characters'} loaded.`;
+          backupState.textContent = `${count} ${count === 1 ? 'thing' : 'things'} loaded.`;
         } catch (error) {
           backupState.textContent = error.message;
         }
@@ -176,9 +179,13 @@ const notFound = () => ({
 });
 
 const routes = { '': home, rules: chapterPage, charts: chartsPage, chart: chartPage, search: searchPage, settings: settingsPage,
-  people: peoplePage, person: personPage, team: teamPage, create: createPage };
+  people: peoplePage, person: personPage, team: teamPage, create: createPage,
+  ships: shipsPage, standard: standardPage, ship: shipPage, design: designPage,
+  worlds: worldsPage, subsector: subsectorPage, world: worldPage, play: playPage, animals: animalsPage };
 const tabOf = { '': 'rules', rules: 'rules', charts: 'charts', chart: 'charts', search: 'search', settings: 'settings',
-  people: 'people', person: 'people', team: 'people', create: 'people' };
+  people: 'people', person: 'people', team: 'people', create: 'people',
+  ships: 'ships', standard: 'ships', ship: 'ships', design: 'ships',
+  worlds: 'worlds', subsector: 'worlds', world: 'worlds', play: 'play', animals: 'play' };
 
 function applyTheme() {
   const theme = localStorage.getItem('theme');
